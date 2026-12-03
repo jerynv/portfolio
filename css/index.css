@@ -1,9 +1,8 @@
 body {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 0px 20px 20px 20px;
+    padding: 20px;
     height: 100dvh;
     width: 100vw;
 }
@@ -14,6 +13,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    margin: auto 0;
     /* transform: translateY(-50px); */
 }
 
@@ -74,6 +74,86 @@ p {
     margin: 0 5px;
 }
 
+.history {
+    width: 100%;
+    max-width: 750px;
+    margin-bottom: 30px;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    opacity: 0;
+    transition: opacity ease-in-out .5s;
+}
+
+.history.loaded {
+    opacity: 1;
+}
+
+.history-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.history .history-total {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.history-head a {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    font-weight: normal;
+    text-decoration: none;
+    color: rgba(var(--text), 0.5);
+}
+
+.history-head a:hover {
+    color: rgb(var(--text));
+}
+
+.history-months,
+.history-grid {
+    display: grid;
+    column-gap: 2px;
+}
+
+.history-grid {
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    row-gap: 2px;
+}
+
+.history-months {
+    margin-top: 6px;
+}
+
+.history-months span {
+    color: rgba(var(--text), 0.5);
+    white-space: nowrap;
+}
+
+.cell {
+    display: block;
+    aspect-ratio: 1;
+    background: rgba(var(--text), 0.07);
+}
+
+.cell.l1 { background: rgba(64, 196, 99, 0.3); }
+.cell.l2 { background: rgba(64, 196, 99, 0.55); }
+.cell.l3 { background: rgba(64, 196, 99, 0.8); }
+.cell.l4 { background: rgb(64, 196, 99); }
+.cell.future { background: rgba(var(--text), 0.03); }
+
+.history-grid .cell:hover {
+    outline: solid 1px rgb(var(--text));
+    outline-offset: 1px;
+}
+
 /* change flex wrapping when on small screens */
 @media (max-width: 600px) {
     p {
@@ -94,5 +174,24 @@ p {
 
     .links li a {
         font-size: .8rem;
+    }
+
+    .history .history-total {
+        text-align: left;
+        font-size: .65rem;
+    }
+
+    .history-head a,
+    .history-months {
+        font-size: .65rem;
+    }
+
+    .history-months,
+    .history-grid {
+        column-gap: 1px;
+    }
+
+    .history-grid {
+        row-gap: 1px;
     }
 }

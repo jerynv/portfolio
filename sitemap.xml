@@ -35,11 +35,6 @@
 <lastmod>2025-09-22T15:01:02+00:00</lastmod>
 <priority>0.80</priority>
 </url>
-<url>
-<loc>https://jeryn.me/pages/journal</loc>
-<lastmod>2025-09-22T15:01:02+00:00</lastmod>
-<priority>0.80</priority>
-</url>
 <!-- blog:start (managed by scripts/build-blog.js, do not edit by hand) -->
 <url>
 <loc>https://jeryn.me/blog/</loc>
