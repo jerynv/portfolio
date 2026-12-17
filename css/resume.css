@@ -5,41 +5,8 @@ body {
 main {
     display: flex;
     flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    padding-top: 50px;
     padding-bottom: 30px;
-    font-family: var(--font-body);
-    width: 100%;
-    max-width: 800px;
     height: calc(100vh - 80px);
-}
-
-main h1 {
-    font-family: var(--font-body);
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-}
-
-main h1:after {
-    content: "";
-    display: block;
-    width: 300%;
-    align-self: center;
-    height: var(--height);
-    background: rgba(var(--text), 0.2);
-    margin: 20px 0;
-    animation: length ease-in-out 1s;
-}
-
-@keyframes length {
-    0% {
-        width: 0%;
-    }
-
-    100% {
-        width: 300%;
-    }
 }
 
 .resume-actions {
@@ -55,11 +22,8 @@ main h1:after {
     gap: 8px;
     padding: 8px 20px;
     border: 1px solid rgba(var(--text), 0.3);
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.9375rem;
     text-decoration: none;
-    color: rgb(var(--text));
     transition: border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -98,8 +62,7 @@ main h1:after {
 }
 
 .pdf-fallback p {
-    color: rgba(var(--text), 0.5);
-    font-family: var(--font-body);
+    color: var(--secondary-text, rgba(var(--text), 0.7));
 }
 
 @media (max-width: 600px) {
@@ -108,7 +71,6 @@ main h1:after {
     }
 
     .download-btn {
-        font-size: 0.8rem;
         padding: 8px 16px;
     }
 }

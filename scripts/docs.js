@@ -11,7 +11,6 @@ class Documentaion {
             for (const key in item) {
                 switch (key) {
                     case "codeSnippet":
-                        console.log("key>>>", item[key]);
                         this.createCodeSnippet(item[key].type, item[key].data, item[key].name);
                         break;
                     case "text":
@@ -39,7 +38,6 @@ class Documentaion {
                         this.createText(`<a href="${item[key].href}" target="_blank" rel="noopener">${item[key].text}</a>`, 'html');
                         break;
                     default:
-                        console.log("no key found");
                         break;
                 }
             }
@@ -230,7 +228,6 @@ class Docs {
                 const childElement = document.createElement("div");
                 const childText = document.createTextNode(child);
                 if (this.obj[key].children[child].children) {
-                    //console.log("nesting");
                     childElement.appendChild(
                         this.nest(this.obj[key].children[child], child, key)
                     );
@@ -347,7 +344,6 @@ class Docs {
 
                     treeBase.addEventListener("focusout", (e) => {
                         //if the user focuses out of the tree-base and its children then set all tree-base tabIndex to -1
-                        console.log("focusout", e.relatedTarget);
                         const treeChildren = treeBase.querySelectorAll(
                             ".tree-child"
                         );
@@ -358,7 +354,6 @@ class Docs {
 
                         ) return; //dont do anything if the user is still focused inside the tree base or its children
 
-                        console.log("setting tabIndex to -1");
                         for (const child of treeChildren) {
 
                             child.removeAttribute("tabindex");
@@ -387,7 +382,6 @@ class Docs {
         element.classList.add("nested-tree-element");
 
         for (const key in obj) {
-            //console.log(key, " --key");
             const icon = document.createElement("svg");
             icon.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 7C12.2652 7 12.5196 7.10536 12.7071 7.29289L19.7071 14.2929C20.0976 14.6834 20.0976 15.3166 19.7071 15.7071C19.3166 16.0976 18.6834 16.0976 18.2929 15.7071L12 9.41421L5.70711 15.7071C5.31658 16.0976 4.68342 16.0976 4.29289 15.7071C3.90237 15.3166 3.90237 14.6834 4.29289 14.2929L11.2929 7.29289C11.4804 7.10536 11.7348 7 12 7Z" fill="currentColor"></path> </g></svg>`;
             const text = document.createElement("p");
@@ -420,7 +414,6 @@ class Docs {
             //console log the children but not in alphabetical order
 
             for (const child in obj[key]) {
-                //console.log("child");
                 const childElement = document.createElement("div");
                 const childText = document.createTextNode(child);
                 childElement.classList.add("tree-child");
@@ -436,7 +429,6 @@ class Docs {
                         }
                     }
                     childElement.classList.toggle("active");
-                    //console.log(masterName+name, child);
                     this.load(`${masterName}/${name}`, child);
                 });
             }
@@ -467,7 +459,6 @@ class Docs {
     forceOpen(name, page) {
         // visually open the dropdown aswell for the selected open
         const parts = name.split("/").map(p => p.trim().toLowerCase());
-        console.log("parts", parts);
 
         let currentBase = document; // start from the whole document
 
@@ -504,7 +495,6 @@ class Docs {
         }
 
         const pageElement = document.evaluate(`//div[contains(@class, "tree-child")]/text()[contains(translate(., "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "${page.toLowerCase()}")]`, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
-        console.log('pageElement', pageElement);
         if (pageElement) {
             pageElement.parentElement.classList.add("active");
         }

@@ -3,50 +3,22 @@ body {
 }
 
 main {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    padding-top: 50px;
     padding-bottom: 30px;
-    font-family: var(--font-body);
-    height: 100%;
-    width: 100%;
-    max-width: 800px;
-
     overflow-y: auto;
-
     scrollbar-color: rgba(var(--text), 0.25) rgba(var(--text), 0.05);
 }
 
-main h1 {
-    font-family: var(--font-body);
-    font-size: 1.5rem;
-    margin-bottom: 10px;
+main p {
+    max-width: 42rem;
+    font-size: var(--prose-size);
+    line-height: 1.65;
+    text-wrap: pretty;
 }
 
-main h1:after {
-    content: "";
-    display: block;
-    width: 300%;
-    align-self: center;
-    height: 1px;
-    background: rgba(var(--text), 0.2);
-    margin: 20px 0;
-    animation: length ease-in-out 1s;
+p + p {
+    margin-top: 1em;
 }
 
-@keyframes length {
-    0% {
-        width: 0%;
-    }
-
-    100% {
-        width: 300%;
-    }
-
-}
-
-p {
-    margin-top: 30px;
+h2 {
+    margin: 2rem 0 0.625rem;
 }

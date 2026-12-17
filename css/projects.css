@@ -3,240 +3,184 @@ body {
 }
 
 main {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    font-family: var(--font-body);
-    width: 100%;
-    max-width: 800px;
-
+    padding-block: 50px;
+    padding-right: 15px;
     overflow-y: auto;
-
-    scrollbar-width: 10px;
-
     scrollbar-color: rgba(var(--text), 0.25) rgba(var(--text), 0.05);
-
 }
 
-/*/ main overflow-y slider detail /*/
-
-main .h1 {
-    font-family: var(--font-body);
+main > h1 {
     font-size: 1.5rem;
-    margin-bottom: 10px;
+    line-height: 1.5;
 }
 
-main .h1:after {
-    content: "";
-    display: flex;
-    width: 300%;
-    align-self: center;
-    height: var(--height);
-    background: rgba(var(--text), 0.2);
-    margin: 20px 0;
-    animation: length ease-in-out 1s;
-}
-
-@keyframes length {
-    0% {
-        width: 0%;
-    }
-
-    100% {
-        width: 300%;
-    }
-
-}
-
-.container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    height: 100%;
-}
-
-.p {
-    margin-top: 30px;
-    color: rgba(var(--text), 0.8);
-}
-
-.link {
-    display: inline-flex;
-    /* set max height to the height of the line heeght */
-    max-height: 1rem;
-    max-width: 1rem;
-    height: 100%;
-    width: 100%;
-    margin-right: 5px;
-    padding-bottom: 2px;
-    vertical-align: middle;
-
-    justify-content: center;
-    align-items: center;
-}
-
-.link svg {
-    max-height: 100%;
-    height: 100%;
-    fill: rgba(var(--text), 0.6);
-    transition: fill 0.2s;
+main > h1::after {
+    width: min(17.25rem, 100%);
+    margin: 20px 0 30px;
 }
 
 .project {
+    position: relative;
     display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    padding-top: 10px;
-    padding-right: 5px;
-    font-family: var(--font-body);
-    width: 100%;
-    max-width: 100%;
-}
-
-.project p {
-    margin-top: 10px;
-    color: rgba(var(--text), 0.6);
-    transition: none;
-}
-
-.text {
-    width: 40%;
-    color: rgba(var(--text), 0.2);
-}
-
-.text h2 {
-    font-size: 1.2rem;
-    display: inline-block;
     align-items: center;
-    justify-content: start;
-}
-
-.text .h2 {
-    font-size: 1.2rem;
-    display: inline-block;
-    align-items: center;
-    justify-content: start;
-}
-
-
-/*/ if .text h2 has a child element .link underline .text h2 /*/
-
-.text .h2:has(.link) {
-    text-decoration: underline;
-}
-
-
-.screenshot {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 60%;
-    padding: 0px 0px 0px 40px;
-    height: 100%;
-}
-
-.screenshot img {
-    width: 100%;
-    /* border-radius: 10px; */
-    border: solid 1px rgba(var(--text), 0.2);
-}
-
-.screenshot.no-border img {
-    border: none;
-}
-
-.screenshot video {
-    width: 100%;
-    border-radius: 20px;
-    border: solid 1px rgba(var(--text), 0.2);
+    gap: 40px;
+    margin-top: 30px;
+    padding-top: 21px;
 }
 
 .project::before {
     content: "";
-    display: block;
+    position: absolute;
+    top: 0;
+    left: 2.5%;
     width: 95%;
-    align-self: center;
     height: var(--height);
     background: rgba(var(--text), 0.2);
-    margin: 20px 0;
+}
+
+.project > div {
+    flex: 0 0 40%;
+}
+
+.project h2 {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+}
+
+.project p {
+    margin-top: 10px;
+    color: var(--secondary-text, rgba(var(--text), 0.72));
+    text-wrap: pretty;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 14px;
+}
+
+.links a {
+    font-size: 0.9375rem;
+    text-underline-offset: 3px;
+}
+
+.project small,
+figcaption {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    margin-top: 10px;
+    color: var(--muted-text, rgba(var(--text), 0.65));
+    text-wrap: balance;
+}
+
+.project h2 small {
+    display: inline;
+    margin-left: 6px;
+    letter-spacing: normal;
+    font-weight: normal;
+}
+
+figure {
+    flex: 1;
+    min-width: 0;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--height) solid rgba(var(--text), 0.2);
+}
+
+.phaethon .dark,
+[data-mode="dark"] .phaethon .light {
+    display: none;
+}
+
+[data-mode="dark"] .phaethon .dark {
+    display: block;
 }
 
 @media (min-width: 851px) {
-    main .project:nth-child(even) .container {
-        justify-content: center;
-        align-items: center;
+    .project:nth-of-type(even) {
         flex-direction: row-reverse;
-    }
-
-    main .project:nth-child(even) .screenshot {
-        padding: 0px 40px 0px 0px;
-    }
-
-    .screenshot {
-        justify-self: center;
-        align-self: center;
     }
 }
 
-/*/ alternating flex revers for odd .project /*/
+.mockups img,
+.torrent img {
+    border: 0;
+}
 
-/* 850px breakpoint */
+.phones {
+    display: flex;
+    justify-content: space-between;
+    aspect-ratio: 15 / 8;
+    min-height: 0;
+}
+
+.phones img {
+    width: auto;
+    height: 100%;
+    flex: none;
+    border: 0;
+}
+
+figcaption {
+    margin-top: 6px;
+}
+
+figcaption a {
+    font: inherit;
+}
+
+.compact {
+    display: block;
+}
+
+.compact > div {
+    border-left: 2px solid rgba(var(--text), 0.12);
+    padding-left: 16px;
+}
+
+.compact > div:first-child {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.compact .links {
+    margin-top: 0;
+}
+
+.compact p {
+    margin-top: 0;
+    padding-top: 10px;
+}
 
 @media (max-width: 850px) {
-    main .project:nth-child(even) .container {
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-    main .project:nth-child(even).screenshot {
-        padding: 20px 0px 0px 0px;
-        width: 100%;
+    main > * {
+        max-width: 500px;
+        margin-inline: auto;
     }
 
     .project {
-        padding-right: 0px;
-    }
-
-    .container {
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
+        align-items: stretch;
+        gap: 20px;
     }
 
-    .screenshot {
-        padding: 20px 0px 0px 0px;
-        width: 100%;
+    .project > div,
+    figure {
+        flex: none;
     }
 
-    .screenshot video {
-        max-width: 500px;
-    }
-
-    .screenshot img {
-        max-width: 500px;
-    }
-
-    .text {
-        padding: 0px 0px;
-        width: 100%;
-        max-width: 500px;
-    }
-
-    .container:not(:has(.screenshot)) .text {
-        border-left: none;
+    .compact > div {
         padding-left: 0;
+        border: 0;
     }
-}
-
-/* Full-width text for projects without screenshots */
-.container:not(:has(.screenshot)) .text {
-    width: 100%;
-    border-left: 2px solid rgba(var(--text), 0.1);
-    padding-left: 16px;
 }

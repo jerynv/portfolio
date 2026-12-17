@@ -1,84 +1,37 @@
-body {
-    height: 100vh;
-    width: 100%;
-    padding: none;
-    display: flex;
-    flex-shrink: 0;
-}
-
 main {
     display: flex;
     flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    box-sizing: border-box;
-    padding-top: 50px;
-    font-family: var(--font-body);
-    width: 100%;
-    max-width: 800px;
-    max-height: calc(100vh - 180px);
+    min-height: 0;
 }
 
-main>h1 {
-    font-family: var(--font-body);
-    font-size: 1.5rem;
-    margin-bottom: 10px;
+main > h1::after {
     width: 100%;
-}
-
-main>h1:after {
-    content: "";
-    display: block;
-    width: 100%;
-    align-self: center;
-    height: var(--height);
-    background: rgba(var(--text), 0.2);
-    margin: 20px 0px 0px 0px;
-    animation: length ease-in-out 1s;
-}
-
-@keyframes length {
-    0% {
-        width: 0%;
-    }
-
-    100% {
-        width: 100%;
-    }
-
+    margin-bottom: 16px;
 }
 
 .doc {
     display: flex;
-    flex-direction: row;
     align-items: start;
-    justify-content: start;
-    width: 100%;
-    height: 100%;
+    min-height: 0;
+    gap: 12px;
 }
 
 .output {
+    flex: 1;
+    min-width: 0;
+    max-height: 100%;
     overflow-y: auto;
     scrollbar-color: rgba(var(--text), 0.25) rgba(var(--text), 0.05);
-    margin-left: 10px;
-    padding: 10px;
+    padding: 20px;
     border: solid 1px rgba(var(--text), 0.2);
-    max-width: 100%;
-    width: 100%;
-    min-width: 0%;
-    height: 100%;
+    overflow-wrap: anywhere;
 }
 
-/* change the darkmode style of the scroll bar for output */
-
-.output::-webkit-scrollbar {}
-
 .tree {
-    width: 200px;
-    padding: 10px;
-    border-radius: 0px;
+    flex: 0 0 180px;
+    padding: 12px;
+    font-size: 0.9375rem;
     border: solid 1px rgba(var(--text), 0.2);
-    height: fit-content;
 }
 
 .tree-base {
@@ -109,7 +62,6 @@ main>h1:after {
     flex-direction: column;
     align-items: start;
     justify-content: start;
-    font-family: var(--font-body);
     width: 100%;
     max-height: 0px;
     overflow: hidden;
@@ -127,13 +79,11 @@ main>h1:after {
     border-bottom: solid 1px transparent;
     transition: ease-in-out 0.2s;
     width: calc(100% - 10px);
-    color: rgba(var(--text), 0.5);
-
-
+    color: var(--muted-text, rgba(var(--text), 0.68));
 }
 
 .tree-child.active {
-    color: rgba(var(--text), 0.8);
+    color: var(--secondary-text, rgba(var(--text), 0.8));
     background: rgb(var(--text), 0.07);
 }
 
@@ -156,22 +106,13 @@ main>h1:after {
     color: rgb(var(--text), 0.4);
 }
 
-
-
-
 .nested-tree-base {
     display: flex;
     flex-direction: column;
     align-items: start;
     justify-content: start;
     width: 100%;
-    padding-left: 10px;
-}
-
-
-.nested-tree-base {
-    width: 100%;
-    padding-right: 10px;
+    padding-inline: 10px;
 }
 
 .nested-tree-base p {
@@ -180,12 +121,6 @@ main>h1:after {
     justify-content: space-between;
     align-items: center;
 }
-
-.tree-base:hover {
-    cursor: pointer;
-}
-
-
 
 .nested-tree-base:has(> .nested-tree-child-container.active) .icon {
     transform: scaley(-1);
@@ -200,7 +135,6 @@ main>h1:after {
     flex-direction: column;
     align-items: start;
     justify-content: start;
-    font-family: var(--font-body);
     width: 100%;
     max-height: 0px;
     overflow: hidden;
@@ -210,158 +144,77 @@ main>h1:after {
     max-height: 100000%;
 }
 
-
-
-
-
-
-/*/ documentation styles /*/
-
-
-
-
-
-
-
-.doc-text {
+.output h1 {
     font-family: var(--font-body);
+    font-weight: 550;
     font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 16px;
 }
 
-.doc-content-text {
-    font-size: 1rem;
-    max-width: 700px;
-    color: rgba(var(--text), 0.6);
-    margin-bottom: 20px;
+.output h2 {
+    font-size: 1.1875rem;
+    margin: 1.5em 0 0.5em;
 }
 
-.description {
-    font-size: 1rem;
-    margin: 10px 0px;
-    max-width: 700px;
-    color: rgba(var(--text), 0.6);
+.output .small-label {
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
 }
 
-.small-label {
-    font-size: 1rem;
-    color: rgba(var(--text));
-    margin-bottom: 5px;
+.output h1 + h2 {
+    margin-top: 0;
 }
 
-.code-snippet {
-    border: solid 1px rgba(var(--text), 0.2);
-    margin-bottom: 20px;
-    overflow-x: auto;
-    overflow-y: visible;
-
-    overscroll-behavior-x: contain;
-    overscroll-behavior-y: auto;
-    width: 100%;
-    max-width: 100%;
-}
-
-.code-snippet-info {
-    /* disable copying */
-    user-select: none;
-    display: flex;
-    overscroll-behavior: auto;
-    justify-content: space-between;
-    align-items: center;
-    color: rgba(var(--text), 0.5);
-    padding: 5px;
-    margin-inline: 5px;
-    border-bottom: solid 1px rgba(var(--text), 0.2);
-}
-
-.code-snippet-info span {
-    font-size: .7rem;
-    color: rgba(var(--text), 0.5);
-}
-
-.copy-button:hover {
-    cursor: pointer;
-    color: rgba(var(--text));
+.doc-content-text,
+.description,
+.doc-content-list {
+    line-height: 1.6;
+    color: var(--secondary-text, rgba(var(--text), 0.78));
+    margin-bottom: 1em;
+    text-wrap: pretty;
 }
 
 .doc-content-list {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    font-size: 1rem;
-    justify-content: start;
-    font-family: var(--font-body);
-    border: solid 1px rgba(var(--text), 0.2);
-    list-style: "- ";
-    padding: 5px 20px;
-    margin-bottom: 20px;
+    padding-left: 20px;
 }
 
-.doc-content-list li {
-    color: rgba(var(--text), 0.6);
+.doc-content-list li + li {
+    margin-top: 6px;
 }
 
 .doc-image-container {
-    width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 16px;
 }
 
-pre code.hljs {
-    background: none;
-    max-width: 100%;
-    font-size: .7rem;
-
-    overflow-x: auto;
-    overflow-y: visible;
-
-    overscroll-behavior-x: contain;
-    overscroll-behavior-y: auto;
+.doc-image {
+    min-width: 0;
+    object-fit: contain;
 }
 
-@media screen and (max-width: 600px) {
-    .output {
-        margin: 0;
+@media (max-width: 600px) {
+    main {
+        flex: none;
+        padding-bottom: 24px;
     }
 
     .doc {
-        flex-direction: column;
-        align-items: start;
-        justify-content: start;
+        display: block;
     }
 
     .tree {
-        margin-bottom: 10px;
-        width: 100%;
+        margin-bottom: 16px;
     }
 
-    .tree-child-container div {
-        width: 100%;
-
+    .output {
+        max-height: none;
+        padding: 14px;
     }
 
-    .doc-text {
-        font-size: 1.2rem;
-    }
-
-    .doc-content-text {
-        font-size: .9rem;
-    }
-
-    .description {
-        font-size: .9rem;
-    }
-
-    .small-label {
-        font-size: .9rem;
-    }
-
-    .code-snippet {
-        font-size: .9rem;
-    }
-
-    .doc-content-list {
-        font-size: .9rem;
+    .output h1 {
+        font-size: 1.375rem;
     }
 }
