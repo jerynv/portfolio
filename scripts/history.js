@@ -1,33 +1,11 @@
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const year = 2026;
 
-document.addEventListener("DOMContentLoaded", () => {
-    const cached = localStorage.getItem("contributions");
-    const cachedTime = localStorage.getItem("contributionsTime");
-    const now = new Date().getTime();
-
-    if (cached && cachedTime && now - cachedTime < 3600000) {
-        draw(JSON.parse(cached));
-        return;
-    }
-
-    fetch("https://github-contributions-api.jogruber.de/v4/jerynv?y=last")
-        .then(response => response.json())
-        .then(data => {
-            localStorage.setItem("contributions", JSON.stringify(data));
-            localStorage.setItem("contributionsTime", now);
-            draw(data);
-        })
-        .catch(() => {
-            document.querySelector(".history").remove();
-        });
-});
-
-function draw(data) {
+document.addEventListener("DOMContentLoaded", async () => {
     const grid = document.querySelector(".history-grid");
     const labels = document.querySelector(".history-months");
     const total = document.querySelector(".history-total");
-    const days = {};
+    const cells = {};
     const today = new Date();
     let start = new Date(year, 0, 1);
     let end = new Date(year, 11, 31);
@@ -39,28 +17,20 @@ function draw(data) {
         range = "in the last year";
     }
 
-    data.contributions.forEach(day => {
-        days[day.date] = day;
-    });
-
     const offset = start.getDay();
     const date = new Date(start);
     let index = offset;
-    let count = 0;
 
     for (let i = 0; i < offset; i++) {
         grid.appendChild(document.createElement("span"));
     }
 
     while (date <= end) {
-        const key = stamp(date);
-        const day = days[key] || { count: 0, level: 0 };
         const cell = document.createElement("span");
-        cell.className = date > today ? "cell future" : `cell l${day.level}`;
-        cell.dataset.date = key;
-        cell.dataset.count = day.count;
+        cell.className = date > today ? "cell future" : "cell";
+        cell.dataset.date = stamp(date);
+        cells[cell.dataset.date] = cell;
         grid.appendChild(cell);
-        count += day.count;
 
         if (date.getDate() == 1) {
             const label = document.createElement("span");
@@ -73,16 +43,30 @@ function draw(data) {
         index++;
     }
 
-    const weeks = Math.ceil(index / 7);
-    grid.style.gridTemplateColumns = `repeat(${weeks}, 1fr)`;
-    labels.style.gridTemplateColumns = `repeat(${weeks}, 1fr)`;
+    let count = 0;
+    try {
+        const days = await getContributions();
+        for (const day of days) {
+            const cell = cells[day.date];
+            if (!cell) continue;
+            cell.dataset.count = day.count;
+            cell.classList.add(`l${day.level}`);
+            count += day.count;
+        }
+    } catch {
+        total.textContent = "Contributions unavailable";
+        return;
+    }
 
     const summary = `${count.toLocaleString()} contributions ${range}`;
     total.textContent = summary;
 
     grid.onmouseover = (e) => {
         const cell = e.target;
-        if (!cell.dataset.date) return;
+        if (!cell.dataset.count) {
+            total.textContent = summary;
+            return;
+        }
         const [y, m, d] = cell.dataset.date.split("-");
         const n = Number(cell.dataset.count);
         total.textContent = `${n || "No"} contribution${n == 1 ? "" : "s"} on ${months[m - 1]} ${Number(d)}, ${y}`;
@@ -90,8 +74,23 @@ function draw(data) {
     grid.onmouseleave = () => {
         total.textContent = summary;
     };
+});
 
-    document.querySelector(".history").classList.add("loaded");
+async function getContributions() {
+    const cached = localStorage.getItem("contributions");
+    const cachedTime = localStorage.getItem("contributionsTime");
+    if (cached && Date.now() - cachedTime < 3600000) {
+        return JSON.parse(cached).contributions;
+    }
+
+    const response = await fetch("https://github-contributions-api.jogruber.de/v4/jerynv?y=last");
+    if (!response.ok) throw new Error(response.status);
+
+    const data = await response.json();
+    if (!Array.isArray(data.contributions)) throw new Error("Missing contributions");
+    localStorage.setItem("contributions", JSON.stringify(data));
+    localStorage.setItem("contributionsTime", Date.now());
+    return data.contributions;
 }
 
 function stamp(date) {
