@@ -211,6 +211,7 @@ main > h1::after {
 
     .output {
         max-height: none;
+        overscroll-behavior-y: auto;
         padding: 14px;
     }
 

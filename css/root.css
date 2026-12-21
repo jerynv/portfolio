@@ -307,6 +307,7 @@ main > h1::after,
 .code-snippet pre code {
     display: block;
     overflow-x: auto;
+    overscroll-behavior: contain auto;
     padding: 1em;
     background: none;
     color: inherit;
